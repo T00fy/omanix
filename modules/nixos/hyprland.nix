@@ -5,7 +5,7 @@ let
   # Hyprland comes from the user's nixpkgs (binary-cached, Mesa-matched), so
   # Omanix can't pin it. Bump this after testing the generated Lua config
   # against a new Hyprland release.
-  testedHyprland = "0.56";
+  testedHyprland = "0.57";
   hyprlandVersion = lib.versions.majorMinor config.programs.hyprland.package.version;
 in
 {
