@@ -42,7 +42,6 @@
   glow,
   pavucontrol,
   hyprpicker,
-  wayfreeze,
   grim,
   slurp,
   wl-clipboard,
@@ -611,17 +610,14 @@ let
     }
     {
       name = "omanix-cmd-screenshot";
+      selfPath = true;
       deps = [
         bash
         coreutils
-        jq
-        gawk
         procps
         hyprland
         grim
-        slurp
         wl-clipboard
-        wayfreeze
         libnotify
       ];
     }

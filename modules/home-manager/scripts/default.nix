@@ -145,7 +145,6 @@ in
     wl-clipboard
     libnotify
     hyprpicker
-    wayfreeze
     libxkbcommon
     gawk
     gnused

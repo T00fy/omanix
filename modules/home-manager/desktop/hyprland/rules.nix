@@ -206,7 +206,6 @@ in
         [
           { match = { namespace = "selection"; }; no_anim = true; }
           { match = { namespace = "^(selection)$"; }; no_anim = true; }
-          { match = { namespace = "^(wayfreeze)$"; }; no_anim = true; }
           { match = { namespace = "wofi"; }; blur = true; }
           { match = { namespace = "notifications"; }; blur = true; }
           { match = { namespace = "wofi"; }; ignore_alpha = 0.5; }
