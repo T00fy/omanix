@@ -10,6 +10,21 @@ let
   terraformAlias = pkgs.writeShellScriptBin "terraform" ''
     exec ${pkgs.opentofu}/bin/tofu "$@"
   '';
+
+  # hadolint's deps (language-docker, spdx) have version bounds that exclude
+  # the time / Cabal-syntax shipped with GHC 9.12; jailbreak them until nixpkgs
+  # fixes it upstream. Remove once `pkgs.hadolint` builds on its own again.
+  hadolint =
+    let
+      hl = pkgs.haskell.lib.compose;
+      hp = pkgs.haskellPackages.override {
+        overrides = _: super: {
+          language-docker = hl.doJailbreak super.language-docker;
+          spdx = hl.doJailbreak super.spdx;
+        };
+      };
+    in
+    hl.justStaticExecutables hp.hadolint;
 in
 {
   options.omanix.languages = {
@@ -75,7 +90,7 @@ in
         (lib.optionals cfg.docker.enable [
           dockerfile-language-server
           docker-compose-language-service
-          hadolint
+          hadolint # jailbroken local binding, see let-block
         ])
 
         (lib.optionals cfg.terraform.enable [
